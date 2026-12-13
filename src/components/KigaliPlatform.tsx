@@ -301,10 +301,10 @@ const stories = [
 ];
 
 const latest = [
-  ["Music", "A new generation of Rwandan artists takes the global stage"],
-  ["Film & TV", "Inside the productions changing Rwanda’s screen culture"],
-  ["Sports", "The young athletes carrying Rwanda’s ambitions forward"],
-  ["Music", "Five new East African releases to hear this weekend"],
+  ["Music", "A new generation of Rwandan artists takes the global stage", "rwandan-artists-shaping-east-african-sound"],
+  ["Film & TV", "Inside the productions changing Rwanda’s screen culture", "filime-nyarwanda-zikomeje-kwigaragaza"],
+  ["Culture", "The makers keeping Imigongo art alive", "imigongo-art-new-generation"],
+  ["Fashion", "Rwandan fashion is shaping its own identity", "mode-rwandaise-propre-identite"],
 ];
 
 const properties = [
@@ -608,36 +608,36 @@ function PublicSite(props: {
           <div className="shell latest-layout">
             <div>
               <SectionTitle eyebrow={c.desk} title={c.latest} action={c.all} />
-              {latest.map(([cat, title], i) => (
-                <article className="latest-row" key={title}>
+              {latest.map(([cat, title, slug], i) => (
+                <a className="latest-row" href={`/articles/${slug}`} key={title}>
                   <span className="latest-number">0{i + 1}</span>
                   <div>
                     <span className="eyebrow">{cat}</span>
                     <h3>{title}</h3>
                     <p>{12 + i * 9} min ago · 4 min read</p>
                   </div>
-                  <button className="icon-btn" aria-label="Open story">
+                  <span className="icon-btn" aria-hidden="true">
                     <Icon name="arrow" />
-                  </button>
-                </article>
+                  </span>
+                </a>
               ))}
             </div>
             <aside className="most-read">
               <span className="eyebrow">Today</span>
               <h2>Most read</h2>
               {[
-                "Why Kigali’s night economy is having a moment",
-                "The future of African fashion is already here",
-                "The films putting Kigali on the regional map",
-                "APR FC prepares for a decisive continental fixture",
-              ].map((x, i) => (
-                <div className="ranked" key={x}>
+                ["Why Kigali’s night economy is having a moment", "kigali-nightlife-finds-its-new-rhythm"],
+                ["The future of African fashion is already here", "mode-rwandaise-propre-identite"],
+                ["The films putting Kigali on the regional map", "filime-nyarwanda-zikomeje-kwigaragaza"],
+                ["Rwandan artists shaping East Africa’s sound", "rwandan-artists-shaping-east-african-sound"],
+              ].map(([title, slug], i) => (
+                <a className="ranked" href={`/articles/${slug}`} key={title}>
                   <strong>{i + 1}</strong>
                   <p>
-                    {x}
+                    {title}
                     <span>{[18, 14, 11, 9][i]}K reads</span>
                   </p>
-                </div>
+                </a>
               ))}
             </aside>
           </div>
@@ -646,7 +646,7 @@ function PublicSite(props: {
         <section className="section shell" id="culture">
           <SectionTitle eyebrow="Arts & life" title={c.culture} action={c.all} />
           <div className="culture-grid">
-            <article className="culture-lead">
+            <a className="culture-lead" href="/articles/mode-rwandaise-propre-identite">
               <Image
                 src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1200&q=85"
                 alt="Rwandan fashion and creative culture"
@@ -657,11 +657,11 @@ function PublicSite(props: {
                 <span className="eyebrow">Style & identity</span>
                 <h2>The new visual language of Rwanda’s creative generation</h2>
                 <p>Across fashion, film and visual art, a new confidence is taking shape.</p>
-                <button className="text-link">
+                <span className="text-link">
                   Read the story <Icon name="arrow" />
-                </button>
+                </span>
               </div>
-            </article>
+            </a>
             <article className="quote-card">
               <span className="quote-mark">“</span>
               <p>We are not waiting to be discovered. We are building the culture in real time.</p>
@@ -670,7 +670,7 @@ function PublicSite(props: {
                 <span>Multidisciplinary artist</span>
               </div>
             </article>
-            <article className="mini-editorial">
+            <a className="mini-editorial" href="/articles/kigali-nightlife-finds-its-new-rhythm">
               <Image
                 src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=800&q=85"
                 alt="A live cultural event"
@@ -679,7 +679,7 @@ function PublicSite(props: {
               />
               <span className="eyebrow">Weekend</span>
               <h3>What to see, hear and experience in Kigali this week</h3>
-            </article>
+            </a>
           </div>
         </section>
 
@@ -732,18 +732,18 @@ function PublicSite(props: {
         <section className="section shell" id="properties">
           <SectionTitle eyebrow="Kigali Loaded homes" title={c.property} action={c.all} />
           <p className="section-intro">
-            Curated property opportunities across Kigali. Sample listings shown for design
-            demonstration only.
+            Curated property opportunities across Kigali. Open any listing to see its complete
+            information, images and verified contact details.
           </p>
           <div className="property-grid">
             {properties.map((p, i) => (
-              <article className="property-card" key={p.title}>
+              <a className="property-card" href={`/properties/${p.slug}`} key={p.title}>
                 <div className="property-image">
                   <Image src={p.image} alt={p.title} width={1000} height={700} />
                   <span className="property-badge">{i === 1 ? "For rent" : "For sale"}</span>
-                  <button aria-label="Save property">
+                  <span aria-hidden="true">
                     <Icon name="bookmark" />
-                  </button>
+                  </span>
                 </div>
                 <div className="property-copy">
                   <span>{p.location}</span>
@@ -751,7 +751,7 @@ function PublicSite(props: {
                   <p>{p.detail}</p>
                   <strong>{p.price}</strong>
                 </div>
-              </article>
+              </a>
             ))}
           </div>
         </section>

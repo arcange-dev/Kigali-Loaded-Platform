@@ -67,6 +67,25 @@ h6 {
   animation: loaded-rise 650ms cubic-bezier(.2,.7,.2,1) both;
 }
 
+.article-prose {
+  color: #3f4a5a;
+  font-size: 17px;
+  line-height: 1.95;
+}
+
+.article-prose p {
+  margin: 0 0 1.55em;
+}
+
+.article-prose .first-paragraph::first-letter {
+  float: left;
+  margin: .08em .12em 0 0;
+  color: var(--blue);
+  font-size: 4.4rem;
+  font-weight: 900;
+  line-height: .75;
+}
+
 .btn,
 .story-card,
 .property-card,
