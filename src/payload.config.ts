@@ -7,6 +7,10 @@ import { Admins } from './collections/Admins'
 import { Media } from './collections/Media'
 import { Folders } from './collections/Folders'
 import { Tags } from './collections/Tags'
+import { Staff } from './collections/Staff'
+import { Articles } from './collections/Articles'
+import { Properties } from './collections/Properties'
+import { SiteSettings } from './globals/SiteSettings'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -30,12 +34,17 @@ export default buildFigmaConfig({
     fallbackLanguage: 'en',
     supportedLanguages: { 'en': adminLanguage },
   },
-  collections: [Admins, Media, Folders, Tags],
+  collections: [Admins, Media, Folders, Tags, Staff, Articles, Properties],
+  globals: [SiteSettings],
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
   localization: {
-    locales: [{ code: 'en', label: 'English' }],
+    locales: [
+      { code: 'en', label: 'English' },
+      { code: 'rw', label: 'Kinyarwanda' },
+      { code: 'fr', label: 'Français' },
+    ],
     fallback: true,
     defaultLocale: 'en',
   },

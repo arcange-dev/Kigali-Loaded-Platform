@@ -1,0 +1,8 @@
+import Image from 'next/image'
+import Link from 'next/link'
+import { getPublicArticles } from '@/lib/content'
+
+export default async function ArticlesPage() {
+  const articles = await getPublicArticles()
+  return <main className="min-h-screen bg-[#F7F8FA]"><header className="bg-[#07172D] px-5 py-6 text-white"><div className="mx-auto flex max-w-6xl items-center justify-between"><Link href="/" className="flex items-center gap-3 font-black"><Image src="/assets/kigali-loaded-logo.jpg" alt="Kigali Loaded" width={44} height={44} className="rounded-lg" />KIGALI LOADED</Link><Link href="/properties" className="text-xs font-bold">Real estate</Link></div></header><section className="mx-auto max-w-6xl px-5 py-16"><p className="text-[10px] font-bold tracking-[.18em] text-blue-600">ENTERTAINMENT DESK</p><h1 className="mt-3 text-5xl font-black tracking-tight">Freshly loaded</h1><div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">{articles.map((article) => <Link href={`/articles/${article.slug}`} key={article.id} className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1"><div className="relative h-52"><Image src="/assets/kigali-convention-hero.png" alt="" fill className="object-cover" /></div><div className="p-6"><span className="text-[9px] font-bold tracking-widest text-blue-600 uppercase">{article.category}</span><h2 className="mt-3 text-xl font-bold leading-tight">{article.title}</h2><p className="mt-3 line-clamp-3 text-sm leading-6 text-slate-500">{article.excerpt}</p></div></Link>)}</div>{!articles.length && <p className="mt-12 rounded-xl bg-white p-10 text-slate-500">No published entertainment stories yet.</p>}</section></main>
+}
