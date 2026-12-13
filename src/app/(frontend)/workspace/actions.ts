@@ -52,6 +52,35 @@ export async function createWriterAction(_state: ActionState, formData: FormData
   }
 }
 
+export async function manageWriterAction(formData: FormData) {
+  const user = await requireStaff()
+  if (user.role !== 'admin') return
+  const id = text(formData, 'id', 80)
+  const operation = text(formData, 'operation', 30)
+  if (!id || !['active', 'news', 'property'].includes(operation)) return
+  const payload = await getPayload({ config })
+  const target = await payload.findByID({
+    collection: 'staff',
+    id,
+    overrideAccess: false,
+    user,
+    depth: 0,
+  })
+  const data =
+    operation === 'active'
+      ? { isActive: !target.isActive }
+      : operation === 'news'
+        ? { canPublishNews: !target.canPublishNews }
+        : { canPublishRealEstate: !target.canPublishRealEstate }
+  await payload.update({
+    collection: 'staff',
+    id,
+    overrideAccess: false,
+    user,
+    data,
+  })
+}
+
 export async function createArticleAction(_state: ActionState, formData: FormData): Promise<ActionState> {
   const user = await requireStaff()
   if (user.role !== 'admin' && !user.canPublishNews) return { error: 'Your account does not have news publishing permission.' }
