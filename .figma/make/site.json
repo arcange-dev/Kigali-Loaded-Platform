@@ -1,1 +1,10 @@
-{}
+{
+  "description": "A digital media platform for Rwanda, Africa, and the world, bringing readers news, entertainment, sports, events, and property listings alongside tools for writers and administrators.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
