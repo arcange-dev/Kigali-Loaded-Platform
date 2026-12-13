@@ -6,14 +6,14 @@ import { redirect } from 'next/navigation'
 export type LoginState = { error?: string }
 
 export async function loginAction(_state: LoginState, formData: FormData): Promise<LoginState> {
-  const email = String(formData.get('email') ?? '').trim().toLowerCase()
+  const identifier = String(formData.get('identifier') ?? '').trim()
   const password = String(formData.get('password') ?? '')
-  if (!email || !password) return { error: 'Enter your email and password.' }
+  if (!identifier || !password) return { error: 'Enter your username or email and password.' }
   try {
-    const user = await staffAuth.login(email, password)
+    const user = await staffAuth.login(identifier, password)
     if (!user) return { error: 'This account is unavailable or deactivated.' }
   } catch {
-    return { error: 'The email or password is incorrect.' }
+    return { error: 'The username, email or password is incorrect.' }
   }
   redirect('/workspace')
 }

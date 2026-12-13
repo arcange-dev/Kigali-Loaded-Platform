@@ -2,6 +2,7 @@ import React from "react"
 import type { Metadata } from "next"
 import Script from "next/script"
 import { BodyCustomCode, renderHeadCustomCode } from "@/lib/make-custom-code"
+import { LocaleProvider } from "@/components/LocaleProvider"
 import {
   makeSiteSettings,
   sanitizeHtmlAttribute,
@@ -66,7 +67,7 @@ export default function RootLayout({
           </a>
         )}
         <div id="root" tabIndex={-1}>
-          {children}
+          <LocaleProvider>{children}</LocaleProvider>
         </div>
         {googleAnalyticsId && (
           <>

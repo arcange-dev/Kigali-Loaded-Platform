@@ -13,6 +13,11 @@ export const Staff: CollectionConfig = {
     tokenExpiration: 60 * 60 * 12,
     maxLoginAttempts: 5,
     lockTime: 10 * 60 * 1000,
+    loginWithUsername: {
+      allowEmailLogin: true,
+      requireEmail: true,
+      requireUsername: true,
+    },
   },
   access: {
     create: adminStaffOnly,
@@ -23,7 +28,6 @@ export const Staff: CollectionConfig = {
   },
   fields: [
     { name: 'name', type: 'text', required: true },
-    { name: 'username', type: 'text', required: true, unique: true, index: true },
     {
       name: 'role',
       type: 'select',

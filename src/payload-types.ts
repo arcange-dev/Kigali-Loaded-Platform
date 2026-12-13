@@ -238,22 +238,34 @@ export interface AdminAuthOperations {
   };
 }
 export interface StaffAuthOperations {
-  forgotPassword: {
-    email: string;
-    password: string;
-  };
-  login: {
-    email: string;
-    password: string;
-  };
+  forgotPassword:
+    | {
+        email: string;
+      }
+    | {
+        username: string;
+      };
+  login:
+    | {
+        email: string;
+        password: string;
+      }
+    | {
+        password: string;
+        username: string;
+      };
   registerFirstUser: {
-    email: string;
     password: string;
-  };
-  unlock: {
+    username: string;
     email: string;
-    password: string;
   };
+  unlock:
+    | {
+        email: string;
+      }
+    | {
+        username: string;
+      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -295,7 +307,6 @@ export interface Admin {
 export interface Staff {
   id: string;
   name: string;
-  username: string;
   role: 'admin' | 'writer';
   isActive?: boolean | null;
   canPublishNews?: boolean | null;
@@ -324,6 +335,7 @@ export interface Staff {
   updatedAt: string;
   createdAt: string;
   email: string;
+  username: string;
   resetPasswordToken?: string | null;
   resetPasswordExpiration?: string | null;
   salt?: string | null;
@@ -906,7 +918,6 @@ export interface TagsSelect<T extends boolean = true> {
  */
 export interface StaffSelect<T extends boolean = true> {
   name?: T;
-  username?: T;
   role?: T;
   isActive?: T;
   canPublishNews?: T;
@@ -919,6 +930,7 @@ export interface StaffSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   email?: T;
+  username?: T;
   resetPasswordToken?: T;
   resetPasswordExpiration?: T;
   salt?: T;

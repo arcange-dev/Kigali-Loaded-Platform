@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { useSiteLocale } from "@/components/LocaleProvider";
 
 type View = "public" | "writer" | "admin";
 type Locale = "en" | "rw" | "fr";
@@ -1844,10 +1845,9 @@ function ViewSwitcher({ view, setView }: { view: View; setView: (v: View) => voi
 export default function KigaliPlatform({ siteSettings }: { siteSettings?: SiteContactSettings }) {
   const [theme, setTheme] = useState("dark");
   const [searchOpen, setSearchOpen] = useState(false);
-  const [locale, setLocale] = useState<Locale>("en");
+  const { locale, setLocale } = useSiteLocale();
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    document.documentElement.lang = locale;
-  }, [theme, locale]);
+  }, [theme]);
   return <><PublicSite theme={theme} setTheme={setTheme} setSearchOpen={setSearchOpen} setView={() => { window.location.href = "/login"; }} locale={locale} setLocale={setLocale} siteSettings={siteSettings} />{searchOpen && <SearchOverlay close={() => setSearchOpen(false)} />}</>;
 }

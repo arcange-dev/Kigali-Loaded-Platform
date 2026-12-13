@@ -8,11 +8,15 @@ const SESSION_COOKIE = 'app-session'
 
 export function createAppAuth(collection: 'staff') {
   return {
-    async login(email: string, password: string) {
+    async login(identifier: string, password: string) {
       const payload = await getPayload({ config })
+      const isEmail = identifier.includes('@')
       const result = await payload.login({
         collection,
-        data: { email, password },
+        data: isEmail
+          ? { email: identifier.toLowerCase(), password }
+          : { username: identifier, password },
+        overrideAccess: false,
       })
       const user = result.user as typeof result.user & { isActive?: boolean }
       if (!result.token || user.isActive === false) return null

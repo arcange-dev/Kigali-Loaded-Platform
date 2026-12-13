@@ -6,6 +6,7 @@ import { getPayload } from 'payload'
 import { staffAuth } from '@/lib/app-auth'
 import { ArticleForm, PropertyForm, SettingsForm, WriterForm } from './WorkspaceForms'
 import { logoutAction, manageWriterAction } from './actions'
+import { LanguageSwitcher } from '@/components/LocaleProvider'
 
 export default async function WorkspacePage() {
   const user = await staffAuth.currentUser()
@@ -23,7 +24,7 @@ export default async function WorkspacePage() {
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex h-18 max-w-[1500px] items-center justify-between px-5 lg:px-9">
           <Link href="/" className="flex items-center gap-3"><Image src="/assets/kigali-loaded-logo.jpg" alt="Kigali Loaded" width={42} height={42} className="rounded-lg" /><span className="hidden text-xs font-black tracking-tight sm:block">KIGALI <b className="text-blue-600">LOADED</b><small className="block font-medium text-slate-400">{isAdmin ? 'ADMIN CONTROL CENTRE' : 'WRITER NEWSROOM'}</small></span></Link>
-          <div className="flex items-center gap-4"><span className="hidden text-right text-xs sm:block"><b>{user.name ?? user.email}</b><small className="block capitalize text-slate-400">{user.role}</small></span><form action={logoutAction}><button className="rounded-lg border border-slate-200 px-4 py-2 text-xs font-bold">Sign out</button></form></div>
+          <div className="flex items-center gap-4"><LanguageSwitcher className="text-slate-500" /><span className="hidden text-right text-xs sm:block"><b>{user.name ?? user.email}</b><small className="block capitalize text-slate-400">{user.role}</small></span><form action={logoutAction}><button className="rounded-lg border border-slate-200 px-4 py-2 text-xs font-bold">Sign out</button></form></div>
         </div>
       </header>
       <div className="mx-auto max-w-[1500px] px-5 py-9 lg:px-9">
