@@ -90,9 +90,10 @@ const copy = {
 };
 
 function useKigaliLive() {
-  const [now, setNow] = useState(new Date());
+  const [now, setNow] = useState<Date | null>(null);
   const [weather, setWeather] = useState<{ temp: number; label: string } | null>(null);
   useEffect(() => {
+    setNow(new Date());
     const clockTimer = window.setInterval(() => setNow(new Date()), 1000);
     const loadWeather = () =>
       fetch(
@@ -342,7 +343,7 @@ const properties = [
 function Logo({ compact = false }: { compact?: boolean }) {
   return (
     <div className={`brand ${compact ? "brand-compact" : ""}`}>
-      <Image src="/assets/kigali-loaded-logo.jpg" alt="Kigali Loaded" width={720} height={720} />
+      <Image src="/assets/kigali-loaded-logo.jpg" alt="Kigali Loaded" width={720} height={720} unoptimized />
       <span>
         <strong>KIGALI</strong>
         <b>LOADED</b>
@@ -370,20 +371,24 @@ function PublicHeader({
   const { now, weather } = useKigaliLive();
   const c = copy[locale];
   const localeCode = locale === "rw" ? "rw-RW" : locale === "fr" ? "fr-FR" : "en-GB";
-  const date = new Intl.DateTimeFormat(localeCode, {
-    timeZone: "Africa/Kigali",
-    weekday: "long",
-    day: "2-digit",
-    month: "long",
-    year: "numeric",
-  }).format(now);
-  const time = new Intl.DateTimeFormat("en-US", {
-    timeZone: "Africa/Kigali",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: true,
-  }).format(now);
+  const date = now
+    ? new Intl.DateTimeFormat(localeCode, {
+        timeZone: "Africa/Kigali",
+        weekday: "long",
+        day: "2-digit",
+        month: "long",
+        year: "numeric",
+      }).format(now)
+    : "Kigali local date";
+  const time = now
+    ? new Intl.DateTimeFormat("en-US", {
+        timeZone: "Africa/Kigali",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true,
+      }).format(now)
+    : "--:--:--";
   return (
     <>
       <div className="topline">
@@ -494,7 +499,7 @@ function PublicHeader({
 function StoryCard({ story, large = false }: { story: (typeof stories)[0]; large?: boolean }) {
   return (
     <a href={`/articles/${story.slug}`} className={`story-card ${large ? "story-large" : ""}`}>
-      <Image src={story.image} alt="" width={1200} height={800} sizes={large ? "(max-width: 820px) 100vw, 65vw" : "(max-width: 820px) 100vw, 32vw"} />
+      <Image src={story.image} alt="" width={1200} height={800} sizes={large ? "(max-width: 820px) 100vw, 65vw" : "(max-width: 820px) 100vw, 32vw"} unoptimized />
       <div className="story-overlay" />
       <div className="story-copy">
         <span className="eyebrow">{story.category}</span>
@@ -650,6 +655,7 @@ function PublicSite(props: {
                 alt="Rwandan fashion and creative culture"
                 width={1200}
                 height={800}
+                unoptimized
               />
               <div>
                 <span className="eyebrow">Style & identity</span>
@@ -674,6 +680,7 @@ function PublicSite(props: {
                 alt="A live cultural event"
                 width={800}
                 height={800}
+                unoptimized
               />
               <span className="eyebrow">Weekend</span>
               <h3>What to see, hear and experience in Kigali this week</h3>
@@ -691,6 +698,7 @@ function PublicSite(props: {
                   alt="Live musician performing on stage"
                   width={1000}
                   height={1000}
+                  unoptimized
                 />
                 <button className="play" aria-label="Play">
                   ▶
@@ -737,7 +745,7 @@ function PublicSite(props: {
             {properties.map((p, i) => (
               <a className="property-card" href={`/properties/${p.slug}`} key={p.title}>
                 <div className="property-image">
-                  <Image src={p.image} alt={p.title} width={1000} height={700} />
+                  <Image src={p.image} alt={p.title} width={1000} height={700} unoptimized />
                   <span className="property-badge">{i === 1 ? "For rent" : "For sale"}</span>
                   <span aria-hidden="true">
                     <Icon name="bookmark" />
@@ -1136,12 +1144,14 @@ function DashboardShell({
 
 function WriterOverview({ setActive, locale }: { setActive: (v: string) => void; locale: Locale }) {
   const { now } = useKigaliLive();
-  const today = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Africa/Kigali",
-    weekday: "long",
-    day: "2-digit",
-    month: "long",
-  }).format(now);
+  const today = now
+    ? new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Africa/Kigali",
+        weekday: "long",
+        day: "2-digit",
+        month: "long",
+      }).format(now)
+    : "Kigali local date";
   return (
     <>
       <div className="dash-title">

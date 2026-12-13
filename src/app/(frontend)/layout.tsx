@@ -55,7 +55,7 @@ export default function RootLayout({
   const customScripts = makeSiteSettings.customScripts
 
   return (
-    <html lang={language} suppressHydrationWarning>
+    <html lang={language} suppressHydrationWarning data-scroll-behavior="smooth">
       <head>
         <Script id="kigali-loaded-theme" strategy="beforeInteractive">
           {`try{const saved=localStorage.getItem('kigali-loaded-theme');document.documentElement.dataset.theme=saved==='light'||saved==='dark'?saved:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='dark'}`}

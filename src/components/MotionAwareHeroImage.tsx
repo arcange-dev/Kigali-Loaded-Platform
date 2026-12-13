@@ -26,7 +26,7 @@ export default function MotionAwareHeroImage({
       alt={alt}
       fill
       priority
-      unoptimized={!reduceMotion}
+      unoptimized
       sizes="100vw"
       className={className}
     />
