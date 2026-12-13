@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { useSiteLocale } from "@/components/LocaleProvider";
 import MotionAwareHeroImage from "@/components/MotionAwareHeroImage";
+import { useSiteTheme, type SiteTheme } from "@/components/SiteChrome";
 
 type View = "public" | "writer" | "admin";
 type Locale = "en" | "rw" | "fr";
@@ -358,8 +359,8 @@ function PublicHeader({
   locale,
   setLocale,
 }: {
-  theme: string;
-  setTheme: (v: string) => void;
+  theme: SiteTheme;
+  setTheme: (v: SiteTheme) => void;
   setSearchOpen: (v: boolean) => void;
   setView: (v: View) => void;
   locale: Locale;
@@ -528,8 +529,8 @@ function SectionTitle({
 }
 
 function PublicSite(props: {
-  theme: string;
-  setTheme: (v: string) => void;
+  theme: SiteTheme;
+  setTheme: (v: SiteTheme) => void;
   setSearchOpen: (v: boolean) => void;
   setView: (v: View) => void;
   locale: Locale;
@@ -1840,11 +1841,8 @@ function ViewSwitcher({ view, setView }: { view: View; setView: (v: View) => voi
 }
 
 export default function KigaliPlatform({ siteSettings }: { siteSettings?: SiteContactSettings }) {
-  const [theme, setTheme] = useState("dark");
   const [searchOpen, setSearchOpen] = useState(false);
   const { locale, setLocale } = useSiteLocale();
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-  }, [theme]);
+  const { theme, setTheme } = useSiteTheme();
   return <><PublicSite theme={theme} setTheme={setTheme} setSearchOpen={setSearchOpen} setView={() => { window.location.href = "/login"; }} locale={locale} setLocale={setLocale} siteSettings={siteSettings} />{searchOpen && <SearchOverlay close={() => setSearchOpen(false)} />}</>;
 }

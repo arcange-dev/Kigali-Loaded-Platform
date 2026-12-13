@@ -6,6 +6,7 @@ import type { Media } from '@/payload-types'
 import ShareButton from '@/components/ShareButton'
 import { getPublicProperties, getPublicProperty } from '@/lib/content'
 import { LanguageSwitcher, LocalizedText } from '@/components/LocaleProvider'
+import BackButton from '@/components/BackButton'
 
 type PropertyPageProps = { params: Promise<{ slug: string }> }
 
@@ -55,7 +56,7 @@ export default async function PropertyPage({ params }: PropertyPageProps) {
   return (
     <main className="min-h-screen bg-[#F5F7FA] text-[#101318]">
       <header className="sticky top-0 z-30 border-b border-white/10 bg-[#07172D]/95 px-5 py-4 text-white backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between"><Link href="/" className="flex items-center gap-3 font-black"><Image src="/assets/kigali-loaded-logo.jpg" alt="Kigali Loaded" width={44} height={44} className="rounded-lg" />KIGALI LOADED</Link><div className="flex items-center gap-4"><LanguageSwitcher /><Link href="/properties" className="text-xs font-bold"><LocalizedText en="All properties" rw="Imitungo yose" fr="Tous les biens" /></Link></div></div>
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4"><div className="flex items-center gap-3"><BackButton fallbackHref="/properties" /><Link href="/" className="hidden items-center gap-3 font-black sm:flex"><Image src="/assets/kigali-loaded-logo.jpg" alt="Kigali Loaded" width={44} height={44} className="rounded-lg" />KIGALI LOADED</Link></div><div className="flex items-center gap-4"><LanguageSwitcher /><Link href="/properties" className="text-xs font-bold"><LocalizedText en="All properties" rw="Imitungo yose" fr="Tous les biens" /></Link></div></div>
       </header>
 
       <section className="page-reveal mx-auto max-w-6xl px-5 py-10 md:py-14">

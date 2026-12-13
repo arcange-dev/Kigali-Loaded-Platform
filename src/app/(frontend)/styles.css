@@ -15,6 +15,19 @@
   --radius: 14px;
 }
 
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #f4f7fb;
+  --paper: #0b111a;
+  --white: #05080d;
+  --muted: #9aa7b8;
+  --line: #273142;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -26,6 +39,7 @@ body {
   font-family: "Inter", sans-serif;
   color: var(--ink);
   background: var(--white);
+  transition: color 180ms ease, background-color 180ms ease;
 }
 body,
 button,
@@ -71,6 +85,52 @@ h6 {
   color: #3f4a5a;
   font-size: 17px;
   line-height: 1.95;
+}
+
+[data-theme="dark"] .article-prose {
+  color: #c7d0dc;
+}
+
+.reading-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 500;
+  height: 3px;
+  pointer-events: none;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--blue) 0 78%, var(--yellow) 78% 100%);
+  box-shadow: 0 0 12px rgba(18, 99, 216, 0.42);
+  transition: transform 80ms linear;
+}
+
+.global-theme-toggle {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 120;
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  color: white;
+  background: rgba(7, 23, 45, 0.94);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(12px);
+}
+
+.global-theme-toggle:hover {
+  color: var(--yellow);
+  border-color: var(--yellow);
+}
+
+.global-theme-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
 }
 
 .article-prose p {
@@ -2914,4 +2974,99 @@ td button {
   font-size: 9px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
+}
+
+/* Shared application surfaces. These overrides let server-rendered Tailwind
+   pages participate in the same persisted theme as the public homepage. */
+[data-theme="dark"] body,
+[data-theme="dark"] #root {
+  color: #f4f7fb;
+  background: #05080d;
+}
+
+[data-theme="dark"] :is(
+  .bg-\[\#F7F8FA\],
+  .bg-\[\#F5F7FA\],
+  .bg-\[\#F3F5F8\]
+) {
+  background-color: #05080d !important;
+}
+
+[data-theme="dark"] :is(.bg-white, .bg-white\/95) {
+  background-color: #0d141e !important;
+}
+
+[data-theme="dark"] :is(.bg-slate-50, .bg-slate-100) {
+  background-color: #131d2a !important;
+}
+
+[data-theme="dark"] .bg-slate-200 {
+  background-color: #263244 !important;
+}
+
+[data-theme="dark"] :is(
+  .text-\[\#101318\],
+  .text-\[\#07172D\],
+  .text-zinc-950,
+  .text-slate-950,
+  .text-slate-900,
+  .text-slate-800
+) {
+  color: #f4f7fb !important;
+}
+
+[data-theme="dark"] :is(.text-zinc-600, .text-slate-600, .text-slate-500) {
+  color: #a8b4c3 !important;
+}
+
+[data-theme="dark"] :is(.text-slate-400, .text-slate-300) {
+  color: #93a3b7 !important;
+}
+
+[data-theme="dark"] :is(
+  .border-slate-100,
+  .border-slate-200,
+  .border-slate-300,
+  .divide-slate-100
+) {
+  border-color: #273345 !important;
+}
+
+[data-theme="dark"] :is(input, textarea, select) {
+  color: #f4f7fb;
+  background-color: #101824;
+  border-color: #334155;
+}
+
+[data-theme="dark"] :is(input, textarea)::placeholder {
+  color: #708096;
+}
+
+[data-theme="dark"] select option {
+  color: #f4f7fb;
+  background: #101824;
+}
+
+[data-theme="dark"] :is(.bg-amber-50, .bg-red-50, .bg-emerald-50, .bg-blue-100) {
+  background-color: #172130 !important;
+}
+
+[data-theme="dark"] .shadow-sm,
+[data-theme="dark"] .shadow-lg {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24) !important;
+}
+
+[data-theme="dark"] .culture-lead {
+  background: #0b111a;
+}
+
+[data-theme="dark"] .btn-outline {
+  color: #f4f7fb;
+  border-color: #334155;
+  background: #0d141e;
+}
+
+[data-theme="dark"] .property-badge {
+  color: #f4f7fb;
+  background: #0d141e;
 }

@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import Script from "next/script"
 import { BodyCustomCode, renderHeadCustomCode } from "@/lib/make-custom-code"
 import { LocaleProvider } from "@/components/LocaleProvider"
+import { SiteChromeProvider } from "@/components/SiteChrome"
 import {
   makeSiteSettings,
   sanitizeHtmlAttribute,
@@ -54,8 +55,11 @@ export default function RootLayout({
   const customScripts = makeSiteSettings.customScripts
 
   return (
-    <html lang={language}>
+    <html lang={language} suppressHydrationWarning>
       <head>
+        <Script id="kigali-loaded-theme" strategy="beforeInteractive">
+          {`try{const saved=localStorage.getItem('kigali-loaded-theme');document.documentElement.dataset.theme=saved==='light'||saved==='dark'?saved:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='dark'}`}
+        </Script>
         {renderHeadCustomCode(customScripts?.headStart, "head-start")}
         {renderHeadCustomCode(customScripts?.headEnd, "head-end")}
       </head>
@@ -67,7 +71,9 @@ export default function RootLayout({
           </a>
         )}
         <div id="root" tabIndex={-1}>
-          <LocaleProvider>{children}</LocaleProvider>
+          <LocaleProvider>
+            <SiteChromeProvider>{children}</SiteChromeProvider>
+          </LocaleProvider>
         </div>
         {googleAnalyticsId && (
           <>
