@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { useSiteLocale } from "@/components/LocaleProvider";
+import MotionAwareHeroImage from "@/components/MotionAwareHeroImage";
 
 type View = "public" | "writer" | "admin";
 type Locale = "en" | "rw" | "fr";
@@ -552,13 +553,9 @@ function PublicSite(props: {
       </div>
       <main>
         <section className="hero">
-          <Image
+          <MotionAwareHeroImage
             className="hero-image"
-            src="/assets/kigali-convention-hero.png"
             alt="Kigali Convention Centre illuminated at night"
-            width={1536}
-            height={864}
-            priority
           />
           <div className="hero-shade" />
           <div className="hero-grid" />

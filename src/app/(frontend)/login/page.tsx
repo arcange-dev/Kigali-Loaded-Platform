@@ -4,13 +4,14 @@ import { redirect } from 'next/navigation'
 import { staffAuth } from '@/lib/app-auth'
 import LoginForm from './LoginForm'
 import { LanguageSwitcher, LocalizedText } from '@/components/LocaleProvider'
+import MotionAwareHeroImage from '@/components/MotionAwareHeroImage'
 
 export default async function LoginPage() {
   if (await staffAuth.currentUser()) redirect('/workspace')
   return (
     <main className="grid min-h-screen bg-[#061326] lg:grid-cols-[1.05fr_.95fr]">
       <section className="relative hidden overflow-hidden lg:block">
-        <Image src="/assets/kigali-convention-hero.png" alt="Kigali Convention Centre at night" fill priority className="object-cover opacity-65" />
+        <MotionAwareHeroImage alt="Kigali Convention Centre at night" className="object-cover opacity-65" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#061326]/20 to-[#061326]" />
         <div className="absolute inset-x-14 bottom-16 max-w-xl text-white">
           <p className="mb-5 text-xs font-bold tracking-[.22em] text-[#FFC400]">KIGALI LOADED NEWSROOM</p>
